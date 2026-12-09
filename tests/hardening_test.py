@@ -87,6 +87,8 @@ class Hardening(unittest.TestCase):
         self.assertEqual(len(diffs), 1, calls)
         self.assertIn(" --raw --numstat ", diffs[0])
         for call in calls:
+            self.assertIn("--no-optional-locks ", call)
+            self.assertIn(" -c core.fsmonitor=false ", call)
             self.assertTrue(any(command in call for command in
                                 (" rev-parse ", " diff ", " ls-files ")), call)
 

@@ -16,7 +16,8 @@ from src.util import display_path
 # Structured argv keeps repository paths out of shell syntax. Capture bounds
 # are explicit and incomplete output always fails before parsing.
 func git(repo_path, subcmd) {
-    argv := concat(["git", "-C", repo_path, "-c", "core.quotePath=false"], subcmd)
+    argv := concat(["git", "--no-optional-locks", "-C", repo_path,
+                    "-c", "core.quotePath=false", "-c", "core.fsmonitor=false"], subcmd)
     try {
         r := spawn_process(argv, {"max_output_bytes": 16777216})
         if r.timed_out || r.stdout_truncated || r.stderr_truncated {

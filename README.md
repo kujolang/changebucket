@@ -369,8 +369,9 @@ For an opt-in, non-gating scale probe, run
   it is never treated as a partial successful report. Git receives structured
   arguments, so restricted Kujo runs need `process-exec` rather than `shell-exec`.
   Tracked statuses and line counts come from one Git diff and share its capture
-  limit. External diff/textconv helpers are disabled, paths are root-relative,
-  and submodule changes are included regardless of diff display configuration.
+  limit. ChangeBucket disables optional Git locks, filesystem monitors, external
+  diffs, and text conversion. Paths are root-relative, and submodule changes
+  are included regardless of diff display configuration.
 - **Working trees are live**, not transactional snapshots. Run against a stable
   worktree or use committed refs when concurrent writers matter. Local Git
   configuration, including clean filters, remains trusted; this is not a sandbox.
