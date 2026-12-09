@@ -27,3 +27,11 @@ new subprocess-output regressions fail on the baseline. The existing tests
 cover empty repositories, range analysis, read-only execution, size-limited
 captures, large streamed untracked files, binary data, and renames with tabs
 and newlines in paths. No public release was published in this pass.
+
+## December 9 follow-up
+
+Reviewed the previous phase ledger and the runtime, packaging, and source delta through `ad86c07643ab57aab14c6fc82fb4b95964c30074` on `main`. The public CLI uses structured Git arguments and blocks external diff and text conversion. However, Git could still use its configured filesystem monitor and take optional locks during status collection. Commit `74de179f3cfa388e956aaaee4f1e90868e02d0d8` disables both on all of ChangeBucket's Git calls. The five-call worktree contract, classifications, budgets, and report formats were verified.
+
+The test-only change first failed the read-only boundary assertion. On Kujo 1.4.0 from the checksum-verified public macOS x64 archive, `bash tests/verify.sh` passed source checks, 132 Kujo assertions, 21 Python CLI cases, the clean source package smoke, and the artifact guard after the change. `git diff --check` passed. Regression testing did not invoke configured helpers.
+
+This local CLI has no model inputs, MCP service, workers, persistent cache, or external Kujo dependencies. Git calls and untracked reads remain bounded, and callers can opt into a locally written Markdown report. No performance improvement is claimed, and the hosted runner matrix was not executed in this follow-up. The source-package and current CLI documentation remain the operational contract.
