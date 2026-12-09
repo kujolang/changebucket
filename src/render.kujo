@@ -89,19 +89,28 @@ func append_text_rows(out, rows) {
 # via partial selection sort. Stop after n selections: the unsorted tail is
 # never rendered. This preserves the original selection-sort tie ordering.
 export func top_by_churn(files, n) {
+    count := len(files)
+    if count == 0 || n <= 0 { return [] }
+
     mut arr := []
+    mut churn := []
     mut i := 0
-    while i < len(files) {
-        arr = push(arr, files[i])
+    while i < count {
+        file := files[i]
+        arr = push(arr, file)
+        churn = push(churn, file["churn"])
         i = i + 1
     }
     mut a := 0
-    while a < len(arr) && a < n {
+    while a < count && a < n {
         mut best := a
+        mut best_churn := churn[a]
         mut b := a + 1
-        while b < len(arr) {
-            if arr[b]["churn"] > arr[best]["churn"] {
+        while b < count {
+            score := churn[b]
+            if score > best_churn {
                 best = b
+                best_churn = score
             }
             b = b + 1
         }
@@ -109,12 +118,14 @@ export func top_by_churn(files, n) {
             tmp := arr[a]
             arr[a] := arr[best]
             arr[best] := tmp
+            churn[best] := churn[a]
+            churn[a] := best_churn
         }
         a = a + 1
     }
     mut out := []
     mut k := 0
-    while k < len(arr) && k < n {
+    while k < count && k < n {
         out = push(out, arr[k])
         k = k + 1
     }
