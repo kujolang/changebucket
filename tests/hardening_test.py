@@ -64,6 +64,18 @@ class Hardening(unittest.TestCase):
                 self.assertIn("injected git failure", output)
                 self.assertTrue(output.startswith("error:"))
 
+    def test_git_inherits_path_but_overrides_offline_controls(self):
+        wrapper = self.work / "git"
+        wrapper.write_text(f"#!{sys.executable}\n"
+                           "import os, sys\n"
+                           "expected = {'LC_ALL': 'C', 'GIT_NO_LAZY_FETCH': '1', 'GIT_ALLOW_PROTOCOL': ''}\n"
+                           "assert all(os.environ.get(key) == value for key, value in expected.items())\n"
+                           f"os.execv({GIT!r}, [{GIT!r}] + sys.argv[1:])\n")
+        wrapper.chmod(0o700)
+        env = dict(os.environ, PATH=str(self.work) + os.pathsep + os.environ["PATH"],
+                   GIT_NO_LAZY_FETCH="0", GIT_ALLOW_PROTOCOL="https")
+        self.assertEqual(json.loads(self.cli("--json", env=env))["files"], [])
+
     def test_truncated_capture_fails_before_parsing(self):
         wrapper = self.work / "git"
         wrapper.write_text(f"#!{sys.executable}\nimport os, sys\n"

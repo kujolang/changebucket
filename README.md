@@ -364,14 +364,15 @@ For an opt-in, non-gating scale probe, run
   files larger than Git's separate subprocess-capture bound; non-UTF-8 bytes
   are decoded lossily for line counting. A binary file with no NUL in the probe
   and an unknown extension may still be treated as text.
-- **Git execution is bounded:** each subprocess uses the runtime's 30-second
+- **Git execution is bounded:** each subprocess uses a 30-second
   timeout and a 16 MiB limit per captured stream. Incomplete output fails analysis;
   it is never treated as a partial successful report. Git receives structured
   arguments, so restricted Kujo runs need `process-exec` rather than `shell-exec`.
   Tracked statuses and line counts come from one Git diff and share its capture
   limit. ChangeBucket disables optional Git locks, filesystem monitors, external
   diffs, and text conversion. Paths are root-relative, and submodule changes
-  are included regardless of diff display configuration.
+  are included regardless of diff display configuration. Missing objects in partial clones
+  fail locally. Inspection disables Git lazy fetching and remote transports.
 - **Working trees are live**, not transactional snapshots. Run against a stable
   worktree or use committed refs when concurrent writers matter. Local Git
   configuration, including clean filters, remains trusted; this is not a sandbox.

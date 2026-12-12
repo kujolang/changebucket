@@ -19,7 +19,12 @@ func git(repo_path, subcmd) {
     argv := concat(["git", "--no-optional-locks", "-C", repo_path,
                     "-c", "core.quotePath=false", "-c", "core.fsmonitor=false"], subcmd)
     try {
-        r := spawn_process(argv, {"max_output_bytes": 16777216})
+        options := {
+            "timeout_ms": 30000,
+            "max_output_bytes": 16777216,
+            "env": {"LC_ALL": "C", "GIT_NO_LAZY_FETCH": "1", "GIT_ALLOW_PROTOCOL": ""}
+        }
+        r := spawn_process(argv, options)
         if r.timed_out || r.stdout_truncated || r.stderr_truncated {
             return {"exitcode": -1, "stdout": "", "stderr": "git timed out or exceeded the 16 MiB capture limit"}
         }
