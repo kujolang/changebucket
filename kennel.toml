@@ -1,6 +1,6 @@
 [package]
 name = "changebucket"
-version = "1.1.0"
+version = "1.1.1"
 description = "Read-only Git change-footprint analysis and budget checks in Kujo."
 license = "MIT"
 repository = "https://github.com/kujolang/changebucket"

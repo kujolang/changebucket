@@ -33,7 +33,7 @@ rg -n "pattern" -g '!examples/CHANGE_BUCKET.example.md'
 ## Current status
 
 Run `./tests/verify.sh` for current evidence. The full gate is hosted on four
-Linux/macOS x64/ARM64 runners with a pinned Kujo v1.4.0 release. The worklist
+Linux/macOS x64/ARM64 runners with a pinned Kujo v1.11.0 release. The worklist
 and completion evidence live in `docs/audits/next-session-review.md`.
 
 ## First files to read (in order)

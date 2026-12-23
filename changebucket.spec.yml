@@ -1,6 +1,6 @@
 name: "ChangeBucket launch readiness review"
 goal: "Keep ChangeBucket locally release-ready as a Kujo-native, read-only git change-footprint and budget-check CLI for local review workflows."
-version: "1.1.0"
+version: "1.1.1"
 background: "ChangeBucket is part of the Kujo supporting-tooling matrix. The verified scope is local git diff analysis, category/churn reporting, and budget enforcement; it does not review code correctness or certify enterprise readiness."
 scope: "Repository-local CLI behavior, wrapper compatibility, deterministic JSON/Markdown/text output, read-only git command boundaries, budget enforcement, docs/readiness wording, and launch evidence capture."
 non_goals:

@@ -1,6 +1,6 @@
 # ChangeBucket
 
-[![Version](https://img.shields.io/badge/version-1.1.0-black)](https://github.com/kujolang/changebucket/releases/tag/v1.1.0)
+[![Version](https://img.shields.io/badge/version-1.1.1-black)](https://github.com/kujolang/changebucket/releases/tag/v1.1.1)
 [![License](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 [![built with Kujo](https://img.shields.io/badge/built%20with-Kujo-white.svg)](https://github.com/kujolang/kujo)
 
@@ -44,7 +44,7 @@ ChangeBucket is a small CLI written in the Kujo language. It needs the `kujo`
 runtime and `git` on your `PATH`. Running analysis needs no network, API keys,
 or build step. Installing the runtime or fetching the source does use the network.
 
-The verified runtime is [Kujo v1.4.0](https://github.com/kujolang/kujo/releases/tag/v1.4.0).
+The verified runtime is [Kujo v1.11.0](https://github.com/kujolang/kujo/releases/tag/v1.11.0).
 The full gate uses its official archives and fixed SHA-256 hashes on Ubuntu 24.04
 (x64/ARM64) and macOS 15 (Intel/ARM64). Python 3 is needed for development tests,
 not for end users. Other Git versions and OS releases may work but are not in
@@ -53,23 +53,23 @@ the full development gate. The local macOS Intel smoke used Git 2.42.0; all
 four hosted runners used Git 2.55.0 in the initial passing matrix run.
 
 For a fresh macOS Intel installation (adjust the archive and hash for your
-platform using the [official checksum list](https://github.com/kujolang/kujo/releases/download/v1.4.0/checksums.txt)):
+platform using the [official checksum list](https://github.com/kujolang/kujo/releases/download/v1.11.0/checksums.txt)):
 
 ```bash
-git clone --branch v1.1.0 --depth 1 https://github.com/kujolang/changebucket.git
+git clone --branch v1.1.1 --depth 1 https://github.com/kujolang/changebucket.git
 cd changebucket
 mkdir -p .local/kujo
 curl -fL -o .local/kujo/runtime.tar.gz \
-  https://github.com/kujolang/kujo/releases/download/v1.4.0/kujo-v1.4.0-macos-x64.tar.gz
+  https://github.com/kujolang/kujo/releases/download/v1.11.0/kujo-v1.11.0-macos-x64.tar.gz
 printf '%s  %s\n' \
-  'e0f41e86357d533f6a28a27c310a29deca21decb834f7baa550e894110e06ad5' \
+  '27d86dfb753b3891a02065cded0faac7cea2afb5121bb9f97f3a6ee751f82b45' \
   '.local/kujo/runtime.tar.gz' | shasum -a 256 --check
 tar -xzf .local/kujo/runtime.tar.gz -C .local/kujo
 KUJO="$PWD/.local/kujo/kujo" ./bin/changebucket --help
 ```
 
 The `.local/` path is a local installation directory, not part of this repo.
-The [v1.1.0 release](https://github.com/kujolang/changebucket/releases/tag/v1.1.0)
+The [v1.1.1 release](https://github.com/kujolang/changebucket/releases/tag/v1.1.1)
 distributes ChangeBucket as source; its GitHub source archives do not bundle the
 Kujo runtime. Install the runtime separately as shown above.
 
@@ -88,7 +88,7 @@ kujo run changebucket.kujo -- --help
 Expected output starts with:
 
 ```text
-changebucket 1.1.0 — measure the footprint of a code change
+changebucket 1.1.1 — measure the footprint of a code change
 
 Usage:
 ```

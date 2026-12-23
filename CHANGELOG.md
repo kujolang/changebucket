@@ -2,7 +2,11 @@
 
 All notable changes to ChangeBucket are documented here.
 
-## Unreleased
+## [1.1.1] - 2026-12-22
+
+- Verify on Kujo 1.11.0 with pinned Linux and macOS archive checksums.
+- Measure tracked status and churn together and reuse churn scores for ranking.
+- Keep Git inspection offline without optional locks or filesystem monitors.
 
 ## [1.1.0] - 2026-09-22
 
